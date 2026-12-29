@@ -497,6 +497,13 @@
   .centered { text-align: center; }
   .centered .section-sub { margin: 0 auto; }
 
+  /* ─── DIAGNÓSTICO IA ─── */
+  .diagnostic-section { background: var(--navy); }
+  .diagnostic-grid { max-width: 900px; margin: 2rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .diagnostic-item { background: var(--navy-mid); border-radius: 14px; padding: 1.6rem; border: 1px solid rgba(255,255,255,.1); }
+  .diagnostic-item h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; font-weight: 700; color: var(--green-light); margin-bottom: .5rem; }
+  .diagnostic-item p { color: var(--text-muted); font-size: .92rem; line-height: 1.6; }
+
   /* ─── PROBLEMA / SOLUCIÓN ─── */
   .problem-section { background: var(--navy); }
   .ps-grid { max-width: 1100px; margin: 2rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -788,6 +795,16 @@
   }
   .social-note { margin-top: .6rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
   .about-section { background: var(--navy); }
+  .about-intro { display: flex; align-items: center; gap: 1.8rem; margin-bottom: 1rem; }
+  .about-photo-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .about-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--green); }
+  .about-name { margin-top: .6rem; text-align: center; font-size: .85rem; line-height: 1.4; }
+  .about-name strong { display: block; color: #fff; font-weight: 700; }
+  .about-name span { color: var(--text-muted); }
+  @media (max-width: 600px) {
+    .about-intro { flex-direction: column; text-align: center; gap: 1rem; }
+    .about-photo { width: 100px; height: 100px; }
+  }
   .seo-text-section { background: var(--navy); }
   .section-label { color: var(--accent); }
   .btn-cta { background: var(--accent); color: #172334; }
@@ -821,6 +838,7 @@
     .stat-num { font-size: clamp(1.25rem, 6vw, 1.75rem); }
     section { padding: 48px 5%; }
     .services-grid { grid-template-columns: minmax(0, 1fr); }
+    .diagnostic-grid { grid-template-columns: minmax(0, 1fr); }
     .service-card { padding: 1.5rem; }
     #caso-real .case-feature { gap: 1.2rem !important; }
     #caso-real .case-cta { justify-self: start; white-space: normal !important; }
@@ -996,6 +1014,31 @@
   </div>
 </section>
 
+<!-- ─── DIAGNÓSTICO IA ─── -->
+<section class="diagnostic-section reveal" id="diagnostico">
+  <div class="centered" style="max-width:720px;margin:0 auto;">
+    <h2 class="section-title"><span data-es="El diagnóstico de IA" data-ca="El diagnòstic d'IA">El diagnòstic d'IA</span></h2>
+  </div>
+  <div class="diagnostic-grid">
+    <div class="diagnostic-item">
+      <h3><span data-es="Qué incluye" data-ca="Què inclou">Què inclou</span></h3>
+      <p><span data-es="Tus procesos mapeados en 4 áreas (administración, ventas, marketing y servicio), las oportunidades detectadas, los riesgos y una recomendación para cada oportunidad." data-ca="Els teus processos dibuixats en 4 àrees (administració, vendes, màrqueting i servei), les oportunitats detectades, els riscos i una recomanació per a cada oportunitat.">Els teus processos dibuixats en 4 àrees (administració, vendes, màrqueting i servei), les oportunitats detectades, els riscos i una recomanació per a cada oportunitat.</span></p>
+    </div>
+    <div class="diagnostic-item">
+      <h3><span data-es="Qué te llevas" data-ca="Què t'emportes">Què t'emportes</span></h3>
+      <p><span data-es="Un informe en una página web, sin tecnicismos, con un plan en 3 fases de un mes, que repasamos juntos." data-ca="Un informe en una pàgina web, sense tecnicismes, amb un pla en 3 fases d'un mes, que repassem junts.">Un informe en una pàgina web, sense tecnicismes, amb un pla en 3 fases d'un mes, que repassem junts.</span></p>
+    </div>
+    <div class="diagnostic-item">
+      <h3><span data-es="Plazo" data-ca="Termini">Termini</span></h3>
+      <p><span data-es="Menos de una semana desde que respondes los cuestionarios." data-ca="Menys d'una setmana des que contestes els qüestionaris.">Menys d'una setmana des que contestes els qüestionaris.</span></p>
+    </div>
+    <div class="diagnostic-item">
+      <h3><span data-es="No incluye" data-ca="No inclou">No inclou</span></h3>
+      <p><span data-es="La implementación." data-ca="La implementació.">La implementació.</span></p>
+    </div>
+  </div>
+</section>
+
 <!-- ─── STATS ─── -->
 <div class="stats-bar">
   <div class="stats-inner">
@@ -1144,8 +1187,16 @@
 
 <section class="about-section">
   <div class="new-section-inner">
-    <div class="section-label"><span data-es="Quién soy" data-ca="Qui soc">Qui soc</span></div>
-    <h2 class="section-title"><span data-es="Primero entiendo tu negocio. Después, actúo." data-ca="Primer entenc el teu negoci. Després, actuo.">Primer entenc el teu negoci. Després, actuo.</span></h2>
+    <div class="about-intro">
+      <div class="about-photo-wrap">
+        <img src="img/jordi.jpg" alt="Jordi Sanahuja, fundador de SanaConsultIA" class="about-photo" loading="lazy">
+        <p class="about-name"><strong>Jordi Sanahuja</strong><span data-es="Fundador de SanaConsultIA" data-ca="Fundador de SanaConsultIA">Fundador de SanaConsultIA</span></p>
+      </div>
+      <div>
+        <div class="section-label"><span data-es="Quién soy" data-ca="Qui soc">Qui soc</span></div>
+        <h2 class="section-title" style="margin-bottom:0;"><span data-es="Primero entiendo tu negocio. Después, actúo." data-ca="Primer entenc el teu negoci. Després, actuo.">Primer entenc el teu negoci. Després, actuo.</span></h2>
+      </div>
+    </div>
     <div class="about-grid">
       <article class="about-card">
         <h3><span data-es="Experiencia" data-ca="Experiència">Experiència</span></h3>
@@ -1195,7 +1246,7 @@
   <div style="max-width:900px;margin:auto;">
     <div class="reveal">
       <div class="section-label"><span data-es="Cómo funciona" data-ca="Com funciona">Com funciona</span></div>
-      <h2 class="section-title"><span data-es="De cero a automatizado" data-ca="De zero a automatitzat">De zero a automatitzat</span><br><span class="accent"><span data-es="en 5 pasos" data-ca="en 5 passos">en 5 passos</span></span></h2>
+      <h2 class="section-title"><span data-es="De cero a automatizado" data-ca="De zero a automatitzat">De zero a automatitzat</span><br><span class="accent"><span data-es="en 3 pasos" data-ca="en 3 passos">en 3 passos</span></span></h2>
       <p class="section-sub"><span data-es="Un proceso sencillo, transparente y sin sorpresas. Tú te centras en tu negocio; nosotros implementamos la tecnología." data-ca="Un procés senzill, transparent i sense sorpreses. Tu et centres en el teu negoci; nosaltres implementem la tecnologia.">Un procés senzill, transparent i sense sorpreses. Tu et centres en el teu negoci; nosaltres implementem la tecnologia.</span></p>
     </div>
 
@@ -1210,29 +1261,15 @@
       <div class="step reveal">
         <div class="step-num">02</div>
         <div class="step-body">
-          <h3><span data-es="Implementación" data-ca="Implementació">Implementació</span></h3>
-          <p><span data-es="Con la empresa ya analizada, te presentamos dónde tiene sentido implementar IA y dónde no, todo al detalle: vulnerabilidades y hoja de ruta incluidas." data-ca="Amb l'empresa ja analitzada, et presentem on té sentit implementar IA i on no, tot al detall: vulnerabilitats i full de ruta inclosos.">Amb l'empresa ja analitzada, et presentem on té sentit implementar IA i on no, tot al detall: vulnerabilitats i full de ruta inclosos.</span></p>
+          <h3><span data-es="Implementación y puesta en marcha" data-ca="Implementació i posada en marxa">Implementació i posada en marxa</span></h3>
+          <p><span data-es="Te presentamos dónde tiene sentido implementar IA y dónde no, con vulnerabilidades y hoja de ruta incluidas. Después configuramos, conectamos y personalizamos la automatización — tú no necesitas saber de tecnología, nosotros lo gestionamos todo." data-ca="Et presentem on té sentit implementar IA i on no, amb vulnerabilitats i full de ruta inclosos. Després configurem, connectem i personalitzem l'automatització — tu no necessites saber de tecnologia, nosaltres ho gestionem tot.">Et presentem on té sentit implementar IA i on no, amb vulnerabilitats i full de ruta inclosos. Després configurem, connectem i personalitzem l'automatització — tu no necessites saber de tecnologia, nosaltres ho gestionem tot.</span></p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
         <div class="step-body">
-          <h3><span data-es="Puesta en marcha" data-ca="Posada en marxa">Posada en marxa</span></h3>
-          <p><span data-es="Configuramos, conectamos y personalizamos la automatización. Tú no necesitas saber de tecnología — nosotros lo gestionamos todo." data-ca="Configurem, connectem i personalitzem l'automatització. Tu no necessites saber de tecnologia — nosaltres ho gestionem tot.">Configurem, connectem i personalitzem l'automatització. Tu no necessites saber de tecnologia — nosaltres ho gestionem tot.</span></p>
-        </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">04</div>
-        <div class="step-body">
-          <h3><span data-es="Formación y entrega" data-ca="Formació i entrega">Formació i entrega</span></h3>
-          <p><span data-es="Te explicamos cómo funciona, cómo supervisarlo y cómo sacarle el máximo partido. Documentación incluida." data-ca="T'expliquem com funciona, com supervisar-lo i com treure'n el màxim partit. Documentació inclosa.">T'expliquem com funciona, com supervisar-lo i com treure'n el màxim partit. Documentació inclosa.</span></p>
-        </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">05</div>
-        <div class="step-body">
-          <h3><span data-es="Soporte continuo" data-ca="Suport continu">Suport continu</span></h3>
-          <p><span data-es="Seguimos contigo después del lanzamiento. Ajustamos, optimizamos y escalamos según evoluciona tu negocio." data-ca="Seguim amb tu després del llançament. Ajustem, optimitzem i escalem segons evoluciona el teu negoci.">Seguim amb tu després del llançament. Ajustem, optimitzem i escalem segons evoluciona el teu negoci.</span></p>
+          <h3><span data-es="Formación y soporte" data-ca="Formació i suport">Formació i suport</span></h3>
+          <p><span data-es="Te explicamos cómo funciona, cómo supervisarlo y cómo sacarle el máximo partido, con documentación incluida. Seguimos contigo después del lanzamiento: ajustamos, optimizamos y escalamos según evoluciona tu negocio." data-ca="T'expliquem com funciona, com supervisar-lo i com treure'n el màxim partit, amb documentació inclosa. Seguim amb tu després del llançament: ajustem, optimitzem i escalem segons evoluciona el teu negoci.">T'expliquem com funciona, com supervisar-lo i com treure'n el màxim partit, amb documentació inclosa. Seguim amb tu després del llançament: ajustem, optimitzem i escalem segons evoluciona el teu negoci.</span></p>
         </div>
       </div>
     </div>
