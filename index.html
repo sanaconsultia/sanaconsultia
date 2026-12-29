@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>SanaConsultIA | Automatitzo l’atenció al client i les xarxes del teu negoci local</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/android-chrome-512x512.png">
 <meta name="description" content="Soc en Jordi. Ajudo els negocis locals a captar i atendre clients amb IA i a mantenir una presència constant a Instagram.">
 <meta name="keywords" content="automatización IA negocios locales, chatbot empresa, agente IA WhatsApp, automatización procesos, gestión Instagram, chatbot inmobiliaria, automatizar citas fisioterapia">
 <meta property="og:title" content="SanaConsultIA | Automatitzo l’atenció al client i les xarxes del teu negoci local">
@@ -18,7 +25,6 @@
   "description": "Automatitzo l’atenció al client i les xarxes dels negocis locals amb intel·ligència artificial.",
   "url": "https://sanaconsultia.es",
   "telephone": "+34675113734",
-  "priceRange": "Desde 350€",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Montseny",
@@ -42,9 +48,9 @@
     --green-pale:  #E1F5EE;
     --cream:       #F7F5F0;
     --sand:        #EDEBE4;
-    --text:        #1A1A18;
-    --text-muted:  #6B6B66;
-    --footer-bg:   #060E18;
+    --text:        rgba(255,255,255,.92);
+    --text-muted:  rgba(255,255,255,.62);
+    --footer-bg:   #0F1C2E;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,7 +60,7 @@
   body {
     font-family: 'DM Sans', sans-serif;
     color: var(--text);
-    background: var(--cream);
+    background: var(--navy);
     overflow-x: hidden;
   }
 
@@ -216,7 +222,7 @@
     color: #fff; margin-bottom: 1.4rem;
   }
   .hero-title .accent { color: var(--green); }
-  .hero-title, .hero-desc { text-shadow: 0 2px 12px rgba(0,0,0,.42); }
+  .hero-title { text-shadow: 0 2px 12px rgba(0,0,0,.42); }
   .hero-network {
     position: relative;
     z-index: 0;
@@ -225,14 +231,152 @@
     flex: 0 0 auto;
     margin: 0 0 12px -5vw;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse at 50% 50%, rgba(95,209,168,.18), transparent 62%),
-      radial-gradient(ellipse at 72% 54%, rgba(232,163,61,.13), transparent 68%);
+    overflow: hidden;
   }
   .hero-network canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
-  .hero-network.is-fallback { background:
-    radial-gradient(ellipse at 50% 50%, rgba(95,209,168,.24), transparent 56%),
-    radial-gradient(ellipse at 78% 55%, rgba(232,163,61,.18), transparent 65%);
+
+  /* ─── BRAND REVEAL: aparece desde el universo con zoom-in (sustituye la red animada) ─── */
+  .hero-universe {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #0c1f1c 0%, #060f14 60%, #04080b 100%);
+  }
+  .hero-universe .stars {
+    position: absolute; inset: -30%;
+    background-repeat: repeat;
+  }
+  .stars-sm {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 90px 80px, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 150px 25px, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 55px 130px, #fff, transparent);
+    background-size: 200px 170px;
+    opacity: .55;
+    animation: starsDrift 70s linear infinite;
+  }
+  .stars-md {
+    background-image:
+      radial-gradient(1.6px 1.6px at 40px 60px, #fff, transparent),
+      radial-gradient(1.6px 1.6px at 140px 20px, rgba(159,225,203,.85), transparent),
+      radial-gradient(1.6px 1.6px at 80px 150px, #fff, transparent);
+    background-size: 260px 220px;
+    opacity: .4;
+    animation: starsDrift 100s linear infinite reverse;
+  }
+  @keyframes starsDrift {
+    from { background-position: 0 0; }
+    to   { background-position: -600px 400px; }
+  }
+
+  .hero-brand-reveal {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-brand-reveal::before {
+    content: '';
+    position: absolute; left: 50%; top: 50%;
+    width: 160%; aspect-ratio: 1;
+    background: repeating-conic-gradient(from 0deg, rgba(185,255,230,.4) 0deg 1.4deg, transparent 1.4deg 9deg);
+    mix-blend-mode: screen;
+    filter: blur(1px);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.08) rotate(0deg);
+    animation: heroRayBurst 5.6s cubic-bezier(.22,.7,.2,1) .15s forwards;
+  }
+  .hero-brand-reveal .brand-text {
+    position: relative;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6.4vw, 4.6rem);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: rgba(223,255,241,.14);
+    -webkit-text-stroke: 1.5px rgba(205,255,235,.95);
+    text-shadow:
+      0 0 6px rgba(159,225,203,.9),
+      0 0 18px rgba(95,209,168,.85),
+      0 0 40px rgba(29,158,117,.75),
+      0 0 80px rgba(29,158,117,.5),
+      0 0 140px rgba(29,158,117,.3);
+    opacity: .15;
+    transform: scale(.015);
+    filter: blur(30px);
+    animation: heroBrandReveal 5.6s cubic-bezier(.22,.7,.2,1) .15s forwards;
+  }
+  .hero-brand-reveal .brand-text .accent {
+    -webkit-text-stroke-color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 26px rgba(255,255,255,.85), 0 0 60px rgba(159,225,203,.8);
+  }
+  @keyframes heroRayBurst {
+    0%, 38% { opacity: 0;   transform: translate(-50%, -50%) scale(.08) rotate(0deg); }
+    55%     { opacity: .9;  transform: translate(-50%, -50%) scale(2.8) rotate(22deg); }
+    75%     { opacity: .45; transform: translate(-50%, -50%) scale(3.6) rotate(38deg); }
+    100%    { opacity: 0;   transform: translate(-50%, -50%) scale(4.4) rotate(55deg); }
+  }
+  @keyframes heroBrandReveal {
+    0%   { opacity: .15; transform: scale(.015); filter: blur(30px); }
+    10%  { opacity: .3;  transform: scale(.02);  filter: blur(27px); }
+    22%  { opacity: .65; transform: scale(.09);  filter: blur(15px); }
+    40%  { opacity: 1;   transform: scale(.95);  filter: blur(2px); }
+    55%  { opacity: 1;   transform: scale(4.6);  filter: blur(0); }
+    75%  { opacity: 1;   transform: scale(1.95); filter: blur(0); }
+    100% { opacity: 1;   transform: scale(1);    filter: blur(0); }
+  }
+
+  /* ─── FLUJO (caso de ejemplo) a ambos lados del nombre ─── */
+  .hero-flow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    opacity: 0;
+  }
+  .hero-flow-left  { left: 10%; animation: flowFadeInLeft .9s ease-out 5.35s forwards; }
+  .hero-flow-right { right: 6%; animation: flowFadeInRight .9s ease-out 5.35s forwards; }
+  @keyframes flowFadeInLeft  { from { opacity: 0; transform: translateY(-50%) translateX(-16px); } to { opacity: 1; transform: translateY(-50%) translateX(0); } }
+  @keyframes flowFadeInRight { from { opacity: 0; transform: translateY(-50%) translateX(16px); }  to { opacity: 1; transform: translateY(-50%) translateX(0); } }
+
+  .hero-flow svg { display: block; height: auto; overflow: visible; }
+  /* mismo nº de px por unidad en los dos SVG (viewBox izq. 200, dcha. 260 → ×1.3) para que los huecos se vean iguales */
+  .hero-flow-left svg  { width: clamp(150px, 15vw, 205px); }
+  .hero-flow-right svg { width: clamp(195px, 19.5vw, 266px); }
+
+  .hero-flow .flow-path {
+    fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round;
+    stroke-dasharray: 6 5;
+    filter: drop-shadow(0 0 4px rgba(245,154,69,.55));
+    animation: flowDash 1.3s linear infinite;
+  }
+  @keyframes flowDash { to { stroke-dashoffset: -22; } }
+
+  .hero-flow .flow-shape {
+    fill: rgba(245,154,69,.16);
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    filter: drop-shadow(0 0 6px rgba(245,154,69,.55));
+    animation: flowPulse 2.6s ease-in-out infinite;
+  }
+  .hero-flow .flow-shape.is-solid { fill: var(--accent); }
+  .hero-flow .fd-1 { animation-delay: .25s; }
+  .hero-flow .fd-2 { animation-delay: .5s; }
+  .hero-flow .fd-3 { animation-delay: .75s; }
+  @keyframes flowPulse {
+    0%, 100% { opacity: .8; }
+    50%      { opacity: 1; }
+  }
+
+  .hero-flow .flow-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8.5px;
+    fill: #FFE3C2;
+    text-anchor: middle;
+    letter-spacing: .01em;
+  }
+
+  @media (max-width: 1100px) {
+    .hero-flow-left svg  { width: clamp(115px, 13vw, 160px); }
+    .hero-flow-right svg { width: clamp(150px, 17vw, 208px); }
+  }
+  @media (max-width: 700px) {
+    .hero-flow { display: none; }
   }
 
   /* PRECIO BADGE inline en hero */
@@ -248,12 +392,7 @@
   .price-claim strong { color: #fff; font-weight: 700; }
   .price-claim .tag-icon { font-size: 1.1rem; }
 
-  .hero-desc {
-    color: rgba(255,255,255,.7);
-    font-size: 1.08rem; line-height: 1.7;
-    max-width: 520px; margin-bottom: 2rem;
-  }
-  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; }
   .btn-primary {
     background: var(--green); color: #fff;
     padding: .85rem 2rem; border-radius: 8px;
@@ -313,7 +452,7 @@
 
   /* ─── PRECIO DESTACADO BANNER ─── */
   .price-banner {
-    background: linear-gradient(90deg, var(--navy-mid) 0%, #0e2d1f 100%);
+    background: var(--navy-mid);
     border-top: 2px solid var(--green);
     border-bottom: 2px solid var(--green);
     padding: 2.2rem 5%;
@@ -341,7 +480,7 @@
   .pillar .ico { font-size: 1.1rem; }
 
   /* ─── SECTIONS GENERIC ─── */
-  section { padding: 90px 5%; }
+  section { padding: 64px 5%; }
   .section-label {
     display: inline-block;
     font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
@@ -350,7 +489,7 @@
   .section-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: clamp(1.8rem, 3vw, 2.6rem);
-    font-weight: 800; line-height: 1.15; color: var(--navy);
+    font-weight: 800; line-height: 1.15; color: #fff;
     margin-bottom: 1rem;
   }
   .section-title .accent { color: var(--green); }
@@ -359,12 +498,12 @@
   .centered .section-sub { margin: 0 auto; }
 
   /* ─── PROBLEMA / SOLUCIÓN ─── */
-  .problem-section { background: var(--cream); }
-  .ps-grid { max-width: 1100px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .ps-col { background: #fff; border-radius: 14px; padding: 2rem; border: 1px solid var(--sand); }
+  .problem-section { background: var(--navy); }
+  .ps-grid { max-width: 1100px; margin: 2rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .ps-col { background: var(--navy-mid); border-radius: 14px; padding: 2rem; border: 1px solid rgba(255,255,255,.1); }
   .ps-col.solution { background: var(--navy); border-color: transparent; }
   .ps-col h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 1.2rem; }
-  .ps-col.problem h3 { color: #c0392b; }
+  .ps-col.problem h3 { color: #FF6B6B; }
   .ps-col.solution h3 { color: var(--green-light); }
   .ps-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
   .ps-list li { display: flex; align-items: flex-start; gap: .7rem; font-size: .92rem; line-height: 1.5; }
@@ -373,11 +512,11 @@
   .ps-list li .ico { flex-shrink: 0; font-size: 1rem; margin-top: .1rem; }
 
   /* ─── SERVICIOS ─── */
-  .services-section { background: var(--sand); }
-  .services-grid { max-width: 1200px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.6rem; }
+  .services-section { background: var(--navy); }
+  .services-grid { max-width: 1200px; margin: 2rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.6rem; }
   .service-card {
-    background: #fff; border-radius: 16px;
-    padding: 2rem; border: 1px solid var(--sand);
+    background: var(--navy-mid); border-radius: 16px;
+    padding: 2rem; border: 1px solid rgba(255,255,255,.1);
     transition: transform .25s, box-shadow .25s;
     position: relative; overflow: hidden;
     text-align: center;
@@ -400,35 +539,35 @@
 
   .service-icon {
     width: 52px; height: 52px; border-radius: 12px;
-    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    background: rgba(29,158,117,.16); display: flex; align-items: center; justify-content: center;
     font-size: 1.6rem; margin: 0 auto 1.2rem;
   }
-  .service-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: .6rem; }
+  .service-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: .6rem; }
   .service-card p  { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
 
   /* ─── PROCESO ─── */
-  .process-section { background: var(--cream); }
-  .process-steps { max-width: 900px; margin: 3.5rem auto 0; position: relative; }
+  .process-section { background: var(--navy); }
+  .process-steps { max-width: 900px; margin: 2.25rem auto 0; position: relative; }
   .process-steps::before {
     content: ''; position: absolute; left: 27px; top: 0; bottom: 0; width: 2px;
     background: linear-gradient(to bottom, var(--green), rgba(29,158,117,.1));
   }
-  .step { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; position: relative; }
+  .step { display: flex; gap: 1.5rem; margin-bottom: 1.75rem; position: relative; }
   .step-num {
     flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--navy); color: var(--green-light);
+    background: var(--navy-mid); color: var(--green-light);
     font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
     border: 2px solid var(--green); z-index: 1;
   }
-  .step-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: .35rem; padding-top: .8rem; }
+  .step-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: .35rem; padding-top: .8rem; }
   .step-body p { color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
 
   /* ─── PRECIOS ─── */
   .pricing-section { background: var(--navy); }
   .pricing-section .section-title { color: #fff; }
   .pricing-section .section-sub { color: rgba(255,255,255,.55); }
-  .pricing-grid { max-width: 900px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .pricing-grid { max-width: 900px; margin: 2rem auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .pricing-card {
     background: rgba(255,255,255,.05);
     border: 1px solid rgba(255,255,255,.1);
@@ -457,20 +596,23 @@
   .pricing-features li .chk { color: var(--green); font-weight: 700; flex-shrink: 0; }
 
   /* ─── FORMULARIO ─── */
-  .contact-section { background: var(--cream); }
+  .contact-section { background: var(--navy); }
   .contact-inner { max-width: 680px; margin: 3rem auto 0; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
   .form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
-  .form-group label { font-size: .82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; }
+  .form-group label { font-size: .82rem; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: .04em; }
   .form-group input,
   .form-group select,
   .form-group textarea {
     padding: .8rem 1rem; border-radius: 8px;
-    border: 1.5px solid var(--sand); background: #fff;
+    border: 1.5px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
     font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--text);
     transition: border-color .2s, box-shadow .2s;
     outline: none;
   }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,.4); }
+  .form-group select option { color: #1A1A18; }
   .form-group input:focus,
   .form-group select:focus,
   .form-group textarea:focus {
@@ -564,7 +706,7 @@
   .hero {
     background:
       radial-gradient(ellipse 34rem 27rem at 82% 20%, rgba(245,154,69,.16), transparent 72%),
-      linear-gradient(135deg, #0F1C2E 0%, #112b3b 58%, #103b36 100%);
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
   }
   .hero::before {
     background:
@@ -582,14 +724,14 @@
     background: #152c3d;
     box-shadow: 0 24px 70px rgba(0,0,0,.2);
   }
-  .service-card { border-color: rgba(15,28,46,.07); box-shadow: 0 10px 30px rgba(15,28,46,.045); }
+  .service-card { border-color: rgba(255,255,255,.1); box-shadow: 0 10px 30px rgba(0,0,0,.15); }
   .service-card::before { background: linear-gradient(90deg, var(--green), var(--accent)); }
-  .service-card:hover { box-shadow: 0 18px 42px rgba(15,28,46,.12); }
-  .service-icon { background: linear-gradient(145deg, var(--green-pale), var(--accent-pale)); }
+  .service-card:hover { box-shadow: 0 18px 42px rgba(0,0,0,.25); }
+  .service-icon { background: linear-gradient(145deg, rgba(29,158,117,.18), rgba(245,154,69,.18)); }
   .service-group-title {
     max-width: 1200px;
     margin: 2.5rem auto 0;
-    color: var(--navy);
+    color: #fff;
     font: 800 clamp(1.25rem, 2.2vw, 1.7rem)/1.2 'Plus Jakarta Sans', sans-serif;
   }
   .social-service-card {
@@ -599,26 +741,26 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    background: #fff;
-    border: 1px solid rgba(15,28,46,.08);
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: 14px;
     padding: 1.35rem 1.6rem;
-    color: var(--navy);
+    color: #fff;
     text-decoration: none;
-    box-shadow: 0 10px 30px rgba(15,28,46,.045);
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
   }
   .social-service-card strong { display: block; margin-bottom: .25rem; }
   .social-service-card span { color: var(--text-muted); font-size: .92rem; }
   .social-service-card .service-icon { flex: 0 0 auto; margin: 0; }
-  .new-section { background: #fff; }
+  .new-section { background: var(--navy); }
   .new-section-inner { max-width: 1100px; margin: auto; }
   .social-intro {
     margin: 1.5rem 0 2rem;
     padding: 1.2rem 1.4rem;
-    background: var(--green-pale);
+    background: rgba(29,158,117,.14);
     border-left: 4px solid var(--green);
     border-radius: 0 12px 12px 0;
-    color: var(--navy);
+    color: #fff;
     font-size: 1.05rem;
     font-weight: 700;
   }
@@ -629,24 +771,25 @@
   }
   .social-detail, .about-card {
     padding: 1.35rem;
-    border: 1px solid var(--sand);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: 12px;
-    background: var(--cream);
+    background: var(--navy-mid);
   }
   .social-detail h3, .about-card h3 {
     margin-bottom: .45rem;
-    color: var(--navy);
+    color: #fff;
     font: 700 1rem/1.35 'Plus Jakarta Sans', sans-serif;
   }
   .social-detail p, .about-card p { color: var(--text-muted); line-height: 1.65; }
   .social-price {
     margin-top: 1.5rem;
-    color: var(--navy);
+    color: var(--green-light);
     font: 800 clamp(1.5rem, 3vw, 2rem)/1.2 'Plus Jakarta Sans', sans-serif;
   }
   .social-note { margin-top: .6rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
-  .about-section { background: var(--sand); }
-  .section-label { color: var(--accent-dark); }
+  .about-section { background: var(--navy); }
+  .seo-text-section { background: var(--navy); }
+  .section-label { color: var(--accent); }
   .btn-cta { background: var(--accent); color: #172334; }
   .btn-cta:hover { background: #FFB76F; }
   @media (max-width: 900px) {
@@ -655,7 +798,7 @@
     .hero-text { width: 100%; min-width: 0; }
     .price-banner-inner { align-items: flex-start; }
     #caso-real .case-feature { grid-template-columns: minmax(0, 1fr) !important; }
-    section[style*="background:var(--sand)"] [style*="grid-template-columns:1fr 1fr"] {
+    .seo-text-section [style*="grid-template-columns:1fr 1fr"] {
       grid-template-columns: minmax(0, 1fr) !important;
     }
   }
@@ -667,7 +810,7 @@
     nav > .btn-cta { display: none; }
     .hero { padding: 82px 5% 40px; }
     .hero-title { font-size: clamp(1.8rem, 8vw, 2.45rem); overflow-wrap: anywhere; }
-    .hero-desc { font-size: 1rem; }
+    .hero-brand-reveal .brand-text { font-size: clamp(1.6rem, 9vw, 2.4rem); }
     .hero-buttons { align-items: stretch; }
     .hero-buttons a { text-align: center; }
     .hero-buttons .btn-primary, .hero-buttons .btn-outline { padding: .8rem 1rem; }
@@ -676,7 +819,7 @@
     .pillar { flex: 1 1 42%; }
     .stats-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem .7rem; }
     .stat-num { font-size: clamp(1.25rem, 6vw, 1.75rem); }
-    section { padding: 64px 5%; }
+    section { padding: 48px 5%; }
     .services-grid { grid-template-columns: minmax(0, 1fr); }
     .service-card { padding: 1.5rem; }
     #caso-real .case-feature { gap: 1.2rem !important; }
@@ -725,7 +868,48 @@
 
 <!-- ─── HERO ─── -->
 <section class="hero">
-  <div class="hero-network" id="hero-network" aria-hidden="true"><canvas></canvas></div>
+  <div class="hero-network" id="hero-network" aria-hidden="true">
+    <div class="hero-universe">
+      <div class="stars stars-sm"></div>
+      <div class="stars stars-md"></div>
+      <div class="hero-brand-reveal">
+        <span class="brand-text">SanaConsult<span class="accent">IA</span></span>
+      </div>
+      <div class="hero-flow hero-flow-left" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <path class="flow-path" d="M29,60 C40,42 60,78 71,60" />
+          <path class="flow-path" d="M91,60 C102,78 122,42 133,60" />
+          <path class="flow-path" d="M153,60 C168,60 180,60 195,60" />
+          <circle class="flow-shape" cx="20" cy="60" r="9" />
+          <rect class="flow-shape fd-1" x="71" y="50" width="20" height="20" rx="3" />
+          <polygon class="flow-shape fd-2" points="143,49 133,67 153,67" />
+          <text class="flow-label" data-es="Factura" data-ca="Factura" x="20" y="86">Factura</text>
+          <text class="flow-label" data-es="Validación" data-ca="Validació" x="81" y="86">Validació</text>
+          <text class="flow-label" data-es="Lee datos" data-ca="Llegeix dades" x="143" y="83">Llegeix dades</text>
+        </svg>
+      </div>
+      <div class="hero-flow hero-flow-right" aria-hidden="true">
+        <svg viewBox="0 0 260 120">
+          <path class="flow-path" d="M0,60 C14,60 28,60 42,60" />
+          <path class="flow-path" d="M62,60 C80,78 90,42 104,60" />
+          <path class="flow-path" d="M128,60 C150,45 165,30 180,29" />
+          <path class="flow-path" d="M128,60 C150,75 165,92 180,93" />
+          <path class="flow-path" d="M189,29 C210,29 225,45 242,60" />
+          <path class="flow-path" d="M189,93 C210,93 225,75 242,60" />
+          <rect class="flow-shape" x="42" y="50" width="20" height="20" rx="3" />
+          <polygon class="flow-shape fd-1" points="116,48 128,60 116,72 104,60" />
+          <circle class="flow-shape fd-2" cx="180" cy="29" r="9" />
+          <polygon class="flow-shape fd-3" points="180,85 171,99 189,99" />
+          <rect class="flow-shape is-solid" x="242" y="50" width="20" height="20" rx="3" />
+          <text class="flow-label" data-es="Registro" data-ca="Registre" x="52" y="86">Registre</text>
+          <text class="flow-label" data-es="¿Datos OK?" data-ca="Dades OK?" x="116" y="90">Dades OK?</text>
+          <text class="flow-label" data-es="Actualiza" data-ca="Actualitza" x="180" y="15">Actualitza</text>
+          <text class="flow-label" data-es="Revisión" data-ca="Revisió" x="180" y="114">Revisió</text>
+          <text class="flow-label" data-es="Stock" data-ca="Stock" x="252" y="86">Stock</text>
+        </svg>
+      </div>
+    </div>
+  </div>
   <div class="hero-inner">
     <div class="hero-text">
       <div class="territory-badge">
@@ -736,10 +920,6 @@
       <h1 class="hero-title">
         <span data-es="Automatizo la atención al cliente y las redes de tu negocio local" data-ca="Automatitzo l’atenció al client i les xarxes del teu negoci local">Automatitzo l’atenció al client i les xarxes del teu negoci local</span>
       </h1>
-
-      <p class="hero-desc">
-        <span data-es="Soy Jordi. Ayudo a negocios locales a captar y atender clientes con IA, y a tener un Instagram constante." data-ca="Soc en Jordi. Ajudo els negocis locals a captar i atendre clients amb IA i a mantenir una presència constant a Instagram.">Soc en Jordi. Ajudo els negocis locals a captar i atendre clients amb IA i a mantenir una presència constant a Instagram.</span>
-      </p>
 
       <div class="hero-buttons">
         <a href="#contacto" class="btn-primary"><span data-es="Quiero automatizar mi empresa" data-ca="Vull automatitzar la meva empresa">Vull automatitzar la meva empresa</span></a>
@@ -763,31 +943,31 @@
         <div class="sector-detail active" id="sector-restaurantes">
           <p class="sector-problem"><span data-es="❌ Reservas gestionadas por teléfono, sin respuesta fuera de horario. Clientes que no repiten por falta de seguimiento." data-ca="❌ Reserves gestionades per telèfon, sense resposta fora d'horari. Clients que no tornen per falta de seguiment.">❌ Reserves gestionades per telèfon, sense resposta fora d'horari. Clients que no tornen per falta de seguiment.</span></p>
           <p class="sector-sol"><span data-es="✅ Agente IA que gestiona reservas, responde consultas y fideliza clientes por WhatsApp las 24h, sin intervención humana." data-ca="✅ Agent IA que gestiona reserves, respon consultes i fidelitza clients per WhatsApp les 24h, sense intervenció humana.">✅ Agent IA que gestiona reserves, respon consultes i fidelitza clients per WhatsApp les 24h, sense intervenció humana.</span></p>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo gratuita →" data-ca="Sol·licitar demo gratuïta →">Sol·licitar demo gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo →" data-ca="Sol·licitar demo →">Sol·licitar demo →</span></a>
         </div>
 
         <div class="sector-detail" id="sector-inmobiliaria">
           <p class="sector-problem"><span data-es="❌ Leads que preguntan fuera de horario y no reciben respuesta. Horas perdidas cualificando contactos." data-ca="❌ Leads que pregunten fora d'horari i no reben resposta. Hores perdudes qualificant contactes.">❌ Leads que pregunten fora d'horari i no reben resposta. Hores perdudes qualificant contactes.</span></p>
           <p class="sector-sol"><span data-es="✅ Agente IA en tu WhatsApp que cualifica leads 24/7, muestra propiedades y agenda visitas automáticamente." data-ca="✅ Agent IA al teu WhatsApp que qualifica leads 24/7, mostra propietats i agenda visites automàticament.">✅ Agent IA al teu WhatsApp que qualifica leads 24/7, mostra propietats i agenda visites automàticament.</span></p>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo gratuita →" data-ca="Sol·licitar demo gratuïta →">Sol·licitar demo gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo →" data-ca="Sol·licitar demo →">Sol·licitar demo →</span></a>
         </div>
 
         <div class="sector-detail" id="sector-fisio">
           <p class="sector-problem"><span data-es="❌ Tiempo perdido gestionando citas por teléfono. Pacientes que cancelan sin avisar." data-ca="❌ Temps perdut gestionant cites per telèfon. Pacients que cancel·len sense avisar.">❌ Temps perdut gestionant cites per telèfon. Pacients que cancel·len sense avisar.</span></p>
           <p class="sector-sol"><span data-es="✅ Reservas, confirmaciones y recordatorios por WhatsApp totalmente automatizados." data-ca="✅ Reserves, confirmacions i recordatoris per WhatsApp totalment automatitzats.">✅ Reserves, confirmacions i recordatoris per WhatsApp totalment automatitzats.</span></p>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo gratuita →" data-ca="Sol·licitar demo gratuïta →">Sol·licitar demo gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo →" data-ca="Sol·licitar demo →">Sol·licitar demo →</span></a>
         </div>
 
         <div class="sector-detail" id="sector-estetica">
           <p class="sector-problem"><span data-es="❌ Mensajes sin responder. Clientes perdidos por no atender a tiempo." data-ca="❌ Missatges sense respondre. Clients perduts per no atendre a temps.">❌ Missatges sense respondre. Clients perduts per no atendre a temps.</span></p>
           <p class="sector-sol"><span data-es="✅ Agente IA que responde consultas, informa de servicios y gestiona reservas sin intervención humana." data-ca="✅ Agent IA que respon consultes, informa de serveis i gestiona reserves sense intervenció humana.">✅ Agent IA que respon consultes, informa de serveis i gestiona reserves sense intervenció humana.</span></p>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo gratuita →" data-ca="Sol·licitar demo gratuïta →">Sol·licitar demo gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo →" data-ca="Sol·licitar demo →">Sol·licitar demo →</span></a>
         </div>
 
         <div class="sector-detail" id="sector-peluquerias">
           <p class="sector-problem"><span data-es="❌ Tiempo perdido gestionando citas por teléfono. Clientes que cancelan sin avisar a última hora." data-ca="❌ Temps perdut gestionant cites per telèfon. Clients que cancel·len sense avisar a última hora.">❌ Temps perdut gestionant cites per telèfon. Clients que cancel·len sense avisar a última hora.</span></p>
           <p class="sector-sol"><span data-es="✅ Sistema de citas inteligente con reservas, recordatorios y confirmaciones automatizadas por WhatsApp." data-ca="✅ Sistema de cites intel·ligent amb reserves, recordatoris i confirmacions automatitzades per WhatsApp.">✅ Sistema de cites intel·ligent amb reserves, recordatoris i confirmacions automatitzades per WhatsApp.</span></p>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo gratuita →" data-ca="Sol·licitar demo gratuïta →">Sol·licitar demo gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar demo →" data-ca="Sol·licitar demo →">Sol·licitar demo →</span></a>
         </div>
 
         <div class="sector-detail" id="sector-otros">
@@ -809,7 +989,7 @@
               <div><strong><span data-es="Consultoría IA a medida" data-ca="Consultoria IA a mida">Consultoria IA a mida</span></strong><p><span data-es="Analizamos tu empresa y diseñamos el plan de automatización con ROI estimado." data-ca="Analitzem la teva empresa i dissenyem el pla d'automatització amb ROI estimat.">Analitzem la teva empresa i dissenyem el pla d'automatització amb ROI estimat.</span></p></div>
             </div>
           </div>
-          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar reunión gratuita →" data-ca="Sol·licitar reunió gratuïta →">Sol·licitar reunió gratuïta →</span></a>
+          <a href="#contacto" class="btn-sector-demo"><span data-es="Solicitar reunión →" data-ca="Sol·licitar reunió →">Sol·licitar reunió →</span></a>
         </div>
       </div>
     </div>
@@ -820,16 +1000,16 @@
 <div class="stats-bar">
   <div class="stats-inner">
     <div class="stat-item reveal">
-      <span class="stat-num"><span data-es="menos de 15 días" data-ca="menys de 15 dies">menys de 15 dies</span></span>
-      <div class="stat-desc"><span data-es="plazo previsto de entrega" data-ca="termini previst de lliurament">termini previst de lliurament</span></div>
+      <span class="stat-num"><span data-es="Entrega ágil" data-ca="Lliurament àgil">Lliurament àgil</span></span>
+      <div class="stat-desc"><span data-es="sin demoras innecesarias" data-ca="sense demores innecessàries">sense demores innecessàries</span></div>
     </div>
     <div class="stat-item reveal">
-      <span class="stat-num"><span data-es="desde 350€" data-ca="des de 350€">des de 350€</span></span>
-      <div class="stat-desc"><span data-es="precio de entrada" data-ca="preu d'entrada">preu d'entrada</span></div>
+      <span class="stat-num"><span data-es="Precio claro" data-ca="Preu clar">Preu clar</span></span>
+      <div class="stat-desc"><span data-es="sin sorpresas" data-ca="sense sorpreses">sense sorpreses</span></div>
     </div>
     <div class="stat-item reveal">
-      <span class="stat-num"><span data-es="30 días" data-ca="30 dies">30 dies</span></span>
-      <div class="stat-desc"><span data-es="acompañamiento inicial" data-ca="acompanyament inicial">acompanyament inicial</span></div>
+      <span class="stat-num"><span data-es="Acompañamiento incluido" data-ca="Acompanyament inclòs">Acompanyament inclòs</span></span>
+      <div class="stat-desc"><span data-es="tras la entrega" data-ca="després del lliurament">després del lliurament</span></div>
     </div>
     <div class="stat-item reveal">
       <span class="stat-num">100%</span>
@@ -862,23 +1042,23 @@
     <p class="section-sub"><span data-es="La IA ya está transformando los negocios — pero muchas soluciones son caras, genéricas o están pensadas para grandes empresas." data-ca="La IA ja està transformant els negocis — però moltes solucions són cares, genèriques o estan pensades per a grans empreses.">La IA ja està transformant els negocis — però moltes solucions són cares, genèriques o estan pensades per a grans empreses.</span></p>
     <div class="ps-grid" style="margin-top:2.5rem;">
       <div class="ps-col problem reveal">
-        <h3><span data-es="❌ Lo que sufre tu pyme" data-ca="❌ El que pateix la teva pime">❌ El que pateix la teva pime</span></h3>
+        <h3><span data-es="Lo que sufre tu pyme" data-ca="El que pateix la teva pime">El que pateix la teva pime</span></h3>
         <ul class="ps-list">
-          <li><span class="ico">⏰</span><span data-es="Pierdes horas respondiendo siempre las mismas preguntas" data-ca="Perds hores responent sempre les mateixes preguntes">Perds hores responent sempre les mateixes preguntes</span></li>
-          <li><span class="ico">💸</span><span data-es="Las soluciones del mercado son demasiado caras o genéricas" data-ca="Les solucions del mercat són massa cares o genèriques">Les solucions del mercat són massa cares o genèriques</span></li>
-          <li><span class="ico">📉</span><span data-es="Pierdes leads porque no puedes atender 24/7" data-ca="Perds leads perquè no pots atendre 24/7">Perds leads perquè no pots atendre 24/7</span></li>
-          <li><span class="ico">🔄</span><span data-es="Tareas repetitivas que consumen tiempo de tu equipo" data-ca="Tasques repetitives que consumeixen temps del teu equip">Tasques repetitives que consumeixen temps del teu equip</span></li>
-          <li><span class="ico">🏢</span><span data-es="Las grandes consultoras no atienden a pymes con presupuesto ajustado" data-ca="Les grans consultores no atenen pimes amb pressupost ajustat">Les grans consultores no atenen pimes amb pressupost ajustat</span></li>
+          <li><span data-es="Pierdes horas respondiendo siempre las mismas preguntas" data-ca="Perds hores responent sempre les mateixes preguntes">Perds hores responent sempre les mateixes preguntes</span></li>
+          <li><span data-es="Las soluciones del mercado son demasiado caras o genéricas" data-ca="Les solucions del mercat són massa cares o genèriques">Les solucions del mercat són massa cares o genèriques</span></li>
+          <li><span data-es="Pierdes leads porque no puedes atender 24/7" data-ca="Perds leads perquè no pots atendre 24/7">Perds leads perquè no pots atendre 24/7</span></li>
+          <li><span data-es="Tareas repetitivas que consumen tiempo de tu equipo" data-ca="Tasques repetitives que consumeixen temps del teu equip">Tasques repetitives que consumeixen temps del teu equip</span></li>
+          <li><span data-es="Las grandes consultoras no atienden a pymes con presupuesto ajustado" data-ca="Les grans consultores no atenen pimes amb pressupost ajustat">Les grans consultores no atenen pimes amb pressupost ajustat</span></li>
         </ul>
       </div>
       <div class="ps-col solution reveal">
-        <h3><span data-es="✅ Lo que SanaConsultIA te da" data-ca="✅ El que SanaConsultIA et dona">✅ El que SanaConsultIA et dona</span></h3>
+        <h3><span data-es="Lo que SanaConsultIA te da" data-ca="El que SanaConsultIA et dona">El que SanaConsultIA et dona</span></h3>
         <ul class="ps-list">
-          <li><span class="ico">🤖</span><span data-es="Automatizaciones personalizadas, diseñadas solo para ti" data-ca="Automatitzacions personalitzades, dissenyades només per a tu">Automatitzacions personalitzades, dissenyades només per a tu</span></li>
-          <li><span class="ico">💚</span><span data-es="Precios claros y soluciones adaptadas a cada negocio" data-ca="Preus clars i solucions adaptades a cada negoci">Preus clars i solucions adaptades a cada negoci</span></li>
-          <li><span class="ico">🌙</span><span data-es="Agente IA disponible 24/7 en la web, WhatsApp o correo electrónico" data-ca="Agent d’IA disponible les 24 hores al web, per WhatsApp o per correu electrònic">Agent d’IA disponible les 24 hores al web, per WhatsApp o per correu electrònic</span></li>
-          <li><span class="ico">⚡</span><span data-es="Plan de trabajo claro, sin complicaciones técnicas" data-ca="Pla de treball clar, sense complicacions tècniques">Pla de treball clar, sense complicacions tècniques</span></li>
-          <li><span class="ico">📍</span><span data-es="Trato directo con Jordi, desde el Montseny para toda España" data-ca="Tracte directe amb en Jordi, des del Montseny per a tota Espanya">Tracte directe amb en Jordi, des del Montseny per a tota Espanya</span></li>
+          <li><span data-es="Automatizaciones personalizadas, diseñadas solo para ti" data-ca="Automatitzacions personalitzades, dissenyades només per a tu">Automatitzacions personalitzades, dissenyades només per a tu</span></li>
+          <li><span data-es="Precios claros y soluciones adaptadas a cada negocio" data-ca="Preus clars i solucions adaptades a cada negoci">Preus clars i solucions adaptades a cada negoci</span></li>
+          <li><span data-es="Agente IA disponible 24/7 en la web, WhatsApp o correo electrónico" data-ca="Agent d’IA disponible les 24 hores al web, per WhatsApp o per correu electrònic">Agent d’IA disponible les 24 hores al web, per WhatsApp o per correu electrònic</span></li>
+          <li><span data-es="Plan de trabajo claro, sin complicaciones técnicas" data-ca="Pla de treball clar, sense complicacions tècniques">Pla de treball clar, sense complicacions tècniques</span></li>
+          <li><span data-es="Trato directo con Jordi, desde el Montseny para toda España" data-ca="Tracte directe amb en Jordi, des del Montseny per a tota Espanya">Tracte directe amb en Jordi, des del Montseny per a tota Espanya</span></li>
         </ul>
       </div>
     </div>
@@ -930,7 +1110,6 @@
     <h3 class="service-group-title"><span data-es="Redes sociales" data-ca="Xarxes socials">Xarxes socials</span></h3>
     <a class="social-service-card reveal" href="#redes-sociales">
       <span><strong><span data-es="Gestión de redes sociales" data-ca="Gestió de xarxes socials">Gestió de xarxes socials</span></strong><span data-es="Publicaciones constantes en Instagram y seguimiento mensual de los leads recibidos." data-ca="Publicacions constants a Instagram i seguiment mensual dels contactes rebuts.">Publicacions constants a Instagram i seguiment mensual dels contactes rebuts.</span></span>
-      <span class="service-icon" aria-hidden="true">📲</span>
     </a>
   </div>
 </section>
@@ -958,8 +1137,8 @@
         <p><span data-es="Si te interesa, también podemos gestionar campañas de Meta Ads. La inversión publicitaria se paga aparte, directamente a Meta." data-ca="Si t’interessa, també podem gestionar campanyes de Meta Ads. La inversió publicitària es paga a part, directament a Meta.">Si t’interessa, també podem gestionar campanyes de Meta Ads. La inversió publicitària es paga a part, directament a Meta.</span></p>
       </article>
     </div>
-    <p class="social-price"><span data-es="Desde 295 €/mes" data-ca="Des de 295 €/mes">Des de 295 €/mes</span></p>
-    <p class="social-note"><span data-es="En un plazo de 15 días desde la aceptación recibirás el primer bloque de publicaciones junto con el informe." data-ca="En un termini de 15 dies des de l’acceptació rebràs el primer bloc de publicacions amb l’informe.">En un termini de 15 dies des de l’acceptació rebràs el primer bloc de publicacions amb l’informe.</span></p>
+    <p class="social-price"><span data-es="Precio ajustado a tu plan de contenido" data-ca="Preu ajustat al teu pla de contingut">Preu ajustat al teu pla de contingut</span></p>
+    <p class="social-note"><span data-es="Tras la aceptación recibirás el primer bloque de publicaciones junto con el informe." data-ca="Després de l’acceptació rebràs el primer bloc de publicacions amb l’informe.">Després de l’acceptació rebràs el primer bloc de publicacions amb l’informe.</span></p>
   </div>
 </section>
 
@@ -970,7 +1149,7 @@
     <div class="about-grid">
       <article class="about-card">
         <h3><span data-es="Experiencia" data-ca="Experiència">Experiència</span></h3>
-        <p><span data-es="Más de 30 años en ventas y gestión inmobiliaria en Cataluña." data-ca="Més de 30 anys d’experiència en vendes i gestió immobiliària a Catalunya.">Més de 30 anys d’experiència en vendes i gestió immobiliària a Catalunya.</span></p>
+        <p><span data-es="Más de 30 años de experiencia en ventas y gestión de negocios en Cataluña." data-ca="Més de 30 anys d’experiència en vendes i gestió de negocis a Catalunya.">Més de 30 anys d’experiència en vendes i gestió de negocis a Catalunya.</span></p>
       </article>
       <article class="about-card">
         <h3><span data-es="Formación" data-ca="Formació">Formació</span></h3>
@@ -985,14 +1164,14 @@
 </section>
 
 <!-- ─── CASO REAL ─── -->
-<section class="case-section" id="caso-real" style="background:#fff;padding:80px 5%;">
+<section class="case-section" id="caso-real" style="background:var(--navy);padding:64px 5%;">
   <div style="max-width:1100px;margin:auto;">
     <div class="centered reveal">
       <div class="section-label"><span data-es="Un proyecto real" data-ca="Un projecte real">Un projecte real</span></div>
       <h2 class="section-title"><span data-es="IA que resuelve necesidades reales" data-ca="IA que resol necessitats reals">IA que resol necessitats reals</span></h2>
       <p class="section-sub" style="margin:0 auto;"><span data-es="Un ejemplo concreto de cómo combinamos una web profesional con automatización para ayudar a un negocio local." data-ca="Un exemple concret de com combinem una web professional amb automatització per ajudar un negoci local.">Un exemple concret de com combinem una web professional amb automatització per ajudar un negoci local.</span></p>
     </div>
-    <article class="case-feature reveal" style="margin-top:2.5rem;padding:clamp(1.5rem,4vw,2.6rem);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;background:linear-gradient(135deg,var(--navy),#173d42);border-radius:20px;box-shadow:0 22px 55px rgba(15,28,46,.15);">
+    <article class="case-feature reveal" style="margin-top:2.5rem;padding:clamp(1.5rem,4vw,2.6rem);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;background:linear-gradient(135deg,var(--navy),var(--navy-mid));border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 22px 55px rgba(0,0,0,.2);">
       <div>
         <div style="color:#9FE1CB;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem;"><span data-es="Caso real · proyecto entregado" data-ca="Cas real · projecte lliurat">Cas real · projecte lliurat</span></div>
         <h3 style="font-family:'Plus Jakarta Sans',sans-serif;color:#fff;font-size:clamp(1.35rem,2.5vw,1.8rem);margin-bottom:.45rem;">Fulvia Estètica Avançada</h3>
@@ -1024,21 +1203,21 @@
       <div class="step reveal">
         <div class="step-num">01</div>
         <div class="step-body">
-          <h3><span data-es="Reunión de diagnóstico gratuita" data-ca="Reunió de diagnòstic gratuïta">Reunió de diagnòstic gratuïta</span></h3>
-          <p><span data-es="Analizamos tu empresa, tus procesos actuales y los puntos donde la IA puede generar más valor. Sin compromiso y sin coste." data-ca="Analitzem la teva empresa, els teus processos actuals i els punts on la IA pot generar més valor. Sense compromís i sense cost.">Analitzem la teva empresa, els teus processos actuals i els punts on la IA pot generar més valor. Sense compromís i sense cost.</span></p>
+          <h3><span data-es="Diagnóstico" data-ca="Diagnòstic">Diagnòstic</span></h3>
+          <p><span data-es="Vemos cómo trabajan hoy las distintas áreas de tu negocio y te entregamos un cuestionario. En menos de una semana te presentamos los resultados." data-ca="Veiem com treballen avui les diferents àrees del teu negoci i et lliurem un qüestionari. En menys d'una setmana et presentem els resultats.">Veiem com treballen avui les diferents àrees del teu negoci i et lliurem un qüestionari. En menys d'una setmana et presentem els resultats.</span></p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">02</div>
         <div class="step-body">
-          <h3><span data-es="Propuesta personalizada" data-ca="Proposta personalitzada">Proposta personalitzada</span></h3>
-          <p><span data-es="Diseñamos una solución exacta para tu negocio, con presupuesto cerrado, plazo de entrega y resultados esperados." data-ca="Dissenyem una solució exacta per al teu negoci, amb pressupost tancat, termini d'entrega i resultats esperats.">Dissenyem una solució exacta per al teu negoci, amb pressupost tancat, termini d'entrega i resultats esperats.</span></p>
+          <h3><span data-es="Implementación" data-ca="Implementació">Implementació</span></h3>
+          <p><span data-es="Con la empresa ya analizada, te presentamos dónde tiene sentido implementar IA y dónde no, todo al detalle: vulnerabilidades y hoja de ruta incluidas." data-ca="Amb l'empresa ja analitzada, et presentem on té sentit implementar IA i on no, tot al detall: vulnerabilitats i full de ruta inclosos.">Amb l'empresa ja analitzada, et presentem on té sentit implementar IA i on no, tot al detall: vulnerabilitats i full de ruta inclosos.</span></p>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-num">03</div>
         <div class="step-body">
-          <h3><span data-es="Implementación en menos de 15 días" data-ca="Implementació en menys de 15 dies">Implementació en menys de 15 dies</span></h3>
+          <h3><span data-es="Puesta en marcha" data-ca="Posada en marxa">Posada en marxa</span></h3>
           <p><span data-es="Configuramos, conectamos y personalizamos la automatización. Tú no necesitas saber de tecnología — nosotros lo gestionamos todo." data-ca="Configurem, connectem i personalitzem l'automatització. Tu no necessites saber de tecnologia — nosaltres ho gestionem tot.">Configurem, connectem i personalitzem l'automatització. Tu no necessites saber de tecnologia — nosaltres ho gestionem tot.</span></p>
         </div>
       </div>
@@ -1072,20 +1251,20 @@
     <div class="pricing-grid" style="margin-top:3rem;">
       <div class="pricing-card reveal">
         <h3><span data-es="Implementación" data-ca="Implementació">Implementació</span></h3>
-        <div class="pricing-price"><span data-es="desde" data-ca="des de">des de</span> 350€ <small>/ <span data-es="proyecto" data-ca="projecte">projecte</span></small></div>
+        <div class="pricing-price"><span data-es="A medida de tu proyecto" data-ca="A mida del teu projecte">A mida del teu projecte</span></div>
         <p class="pricing-desc"><span data-es="Pago único. Proyecto cerrado, a medida de tu empresa." data-ca="Pagament únic. Projecte tancat, a mida de la teva empresa.">Pagament únic. Projecte tancat, a mida de la teva empresa.</span></p>
         <ul class="pricing-features">
-          <li><span class="chk">✓</span><span data-es="Diagnóstico y propuesta gratis" data-ca="Diagnòstic i proposta gratuïts">Diagnòstic i proposta gratuïts</span></li>
+          <li><span class="chk">✓</span><span data-es="Diagnóstico y propuesta incluidos" data-ca="Diagnòstic i proposta inclosos">Diagnòstic i proposta inclosos</span></li>
           <li><span class="chk">✓</span><span data-es="Diseño 100% a medida" data-ca="Disseny 100% a mida">Disseny 100% a mida</span></li>
-          <li><span class="chk">✓</span><span data-es="Entrega en menos de 15 días" data-ca="Lliurament en menys de 15 dies">Lliurament en menys de 15 dies</span></li>
+          <li><span class="chk">✓</span><span data-es="Entrega ágil y sin complicaciones" data-ca="Lliurament àgil i sense complicacions">Lliurament àgil i sense complicacions</span></li>
           <li><span class="chk">✓</span><span data-es="Formación incluida" data-ca="Formació inclosa">Formació inclosa</span></li>
-          <li><span class="chk">✓</span><span data-es="30 días de acompañamiento" data-ca="30 dies d’acompanyament">30 dies d’acompanyament</span></li>
+          <li><span class="chk">✓</span><span data-es="Acompañamiento incluido tras la entrega" data-ca="Acompanyament inclòs després del lliurament">Acompanyament inclòs després del lliurament</span></li>
         </ul>
         <a href="#contacto" class="btn-primary" style="display:block;text-align:center;"><span data-es="Solicitar propuesta" data-ca="Sol·licitar proposta">Sol·licitar proposta</span></a>
       </div>
       <div class="pricing-card featured reveal" data-popular="Més popular">
         <h3><span data-es="Mantenimiento mensual" data-ca="Manteniment mensual">Manteniment mensual</span></h3>
-        <div class="pricing-price"><span data-es="desde" data-ca="des de">des de</span> 50€ <small>/ <span data-es="mes" data-ca="mes">mes</span></small></div>
+        <div class="pricing-price"><span data-es="Según tus necesidades" data-ca="Segons les teves necessitats">Segons les teves necessitats</span></div>
         <p class="pricing-desc"><span data-es="Sin permanencia. Cancela cuando quieras." data-ca="Sense permanència. Cancel·la quan vulguis.">Sense permanència. Cancel·la quan vulguis.</span></p>
         <ul class="pricing-features">
           <li><span class="chk">✓</span><span data-es="Soporte prioritario" data-ca="Suport prioritari">Suport prioritari</span></li>
@@ -1110,7 +1289,7 @@
 
 
 <!-- ─── SEO TEXT ─── -->
-<section style="background:var(--sand);padding:60px 5%;">
+<section class="seo-text-section" style="padding:48px 5%;">
   <div style="max-width:900px;margin:auto;">
     <div class="reveal centered">
       <div class="section-label"><span data-es="¿Por qué automatizar tu empresa con IA?" data-ca="Per què automatitzar la teva empresa amb IA?">Per què automatitzar la teva empresa amb IA?</span></div>
@@ -1157,7 +1336,7 @@
     <div class="centered reveal">
       <div class="section-label"><span data-es="Contacto" data-ca="Contacte">Contacte</span></div>
       <h2 class="section-title"><span data-es="Hablemos de tu proyecto" data-ca="Parlem del teu projecte">Parlem del teu projecte</span></h2>
-      <p class="section-sub"><span data-es="Reunión de diagnóstico gratuita y sin compromiso. En 30 minutos te decimos qué podemos automatizar en tu empresa y cuánto te costaría." data-ca="Reunió de diagnòstic gratuïta i sense compromís. En 30 minuts et diem què podem automatitzar a la teva empresa i quant et costaria.">Reunió de diagnòstic gratuïta i sense compromís. En 30 minuts et diem què podem automatitzar a la teva empresa i quant et costaria.</span></p>
+      <p class="section-sub"><span data-es="Reunión de diagnóstico sin compromiso. En 30 minutos te decimos qué podemos automatizar en tu empresa y cuánto te costaría." data-ca="Reunió de diagnòstic sense compromís. En 30 minuts et diem què podem automatitzar a la teva empresa i quant et costaria.">Reunió de diagnòstic sense compromís. En 30 minuts et diem què podem automatitzar a la teva empresa i quant et costaria.</span></p>
     </div>
     <div class="contact-inner">
       <form id="contact-form">
@@ -1200,7 +1379,7 @@
           <label><span data-es="¿Qué quieres automatizar?" data-ca="Què vols automatitzar?">Què vols automatitzar?</span></label>
           <textarea id="cf-mensaje" name="mensaje" placeholder="Explica'ns breument què fa la teva empresa i quins processos creus que podries millorar amb IA. Sense tecnicismes — amb les teves paraules és perfecte." data-placeholder-ca="Explica'ns breument què fa la teva empresa i quins processos creus que podries millorar amb IA. Sense tecnicismes — amb les teves paraules és perfecte." data-placeholder-es="Cuéntanos brevemente qué hace tu empresa y qué procesos crees que podrías mejorar con IA. Sin tecnicismos — con tus palabras está perfecto."></textarea>
         </div>
-        <button type="submit" class="form-submit" id="cf-submit-btn"><span data-es="Solicitar reunión gratuita →" data-ca="Sol·licitar reunió gratuïta →">Sol·licitar reunió gratuïta →</span></button>
+        <button type="submit" class="form-submit" id="cf-submit-btn"><span data-es="Solicitar reunión →" data-ca="Sol·licitar reunió →">Sol·licitar reunió →</span></button>
         <p id="cf-status" style="margin-top:.8rem;font-size:.92rem;display:none;"></p>
       </form>
     </div>
